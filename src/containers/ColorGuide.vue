@@ -12,8 +12,6 @@ import ColorCard from '../components/ColorCard.vue';
 import { computed } from 'vue';
 import { themeFamilies, useThemePreference, type ThemePalette } from 'vuetify-design-system';
 
-defineProps<{ msg: string }>()
-
 const colors: { key: keyof ThemePalette; name: string }[] = [
     { key: 'primary', name: 'Primary' },
     { key: 'accent', name: 'Accent' },
