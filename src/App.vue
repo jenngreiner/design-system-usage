@@ -10,9 +10,7 @@
 
       <v-spacer></v-spacer>
 
-      <v-icon icon="mdi-weather-sunny" color="primary"></v-icon>
-      <v-switch color="primary" v-model="darkTheme" hide-details></v-switch>
-      <v-icon icon="mdi-weather-night" color="primary"></v-icon>
+      <DsThemeSwitcher class="mr-3" />
     </v-app-bar>
 
     <!-- Left Navigation Drawer -->
@@ -47,20 +45,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import { useTheme } from 'vuetify'
+import { ref } from 'vue'
 import AlertContainer from './containers/AlertContainer.vue'
 import ButtonContainer from './containers/ButtonContainer.vue'
 import ColorGuide from './containers/ColorGuide.vue'
 import CardContainer from './containers/CardContainer.vue'
 
-const theme = useTheme()
-const darkTheme = ref(true)
 const drawer = ref(true)
-
-watch(darkTheme, (newVal) => {
-  theme.global.name.value = newVal ? 'dark' : 'light'
-})
 
 const navItems = [
   { title: 'Alerts', icon: 'mdi-alert', target: 'alerts' },
