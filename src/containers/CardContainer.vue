@@ -10,5 +10,5 @@
 </template>
 
 <script setup lang="ts">
-import DsProjectCard from "vuetify-design-system/components/DsProjectCard.vue"
+import { DsProjectCard } from "vuetify-design-system"
 </script>
