@@ -4,6 +4,9 @@
         <v-card-text>Token: {{ token }}</v-card-text>
         <v-card-text>Value: {{ value }}</v-card-text>
         <v-card-text>Theme Var: {{ themeVar }}</v-card-text>
+        <v-card-text v-if="color" class="pt-0">
+            <DsContrastBadge :color="color" size="small" />
+        </v-card-text>
     </v-card>
 </template>
 <script lang="ts" setup>
