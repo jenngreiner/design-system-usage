@@ -1,15 +1,9 @@
 <template>
     <h1>Color Guide</h1>
     <div class="d-flex ga-1">
-        <ColorCard color="primary" name="Primary" :sassVar="'$' + themePrefix + 'Primary'" themeVar="v-theme-primary">
-        </ColorCard>
-        <ColorCard color="accent" name="Accent" :sassVar="'$' + themePrefix + 'Accent'" themeVar="v-theme-accent">
-        </ColorCard>
-        <ColorCard color="dark" name="Dark" :sassVar="'$' + themePrefix + 'Dark'" themeVar="v-theme-dark"></ColorCard>
-        <ColorCard color="light" name="Light" :sassVar="'$' + themePrefix + 'Light'" themeVar="v-theme-light">
-        </ColorCard>
-        <ColorCard color="background" name="Background" :sassVar="'$' + themePrefix + 'Background'"
-            themeVar="v-theme-background"></ColorCard>
+        <ColorCard v-for="c in colors" :key="c.key" :color="c.key" :name="c.name"
+            :token="`themeFamilies.base.${mode}.${c.key}`" :value="palette[c.key]"
+            :themeVar="`--v-theme-${c.key}`"></ColorCard>
     </div>
 </template>
 
@@ -17,11 +11,21 @@
 import ColorCard from '../components/ColorCard.vue';
 import { useTheme } from 'vuetify';
 import { computed } from 'vue';
+import { themeFamilies, type ThemePalette } from 'vuetify-design-system';
 
 defineProps<{ msg: string }>()
 
+const colors: { key: keyof ThemePalette; name: string }[] = [
+    { key: 'primary', name: 'Primary' },
+    { key: 'accent', name: 'Accent' },
+    { key: 'dark', name: 'Dark' },
+    { key: 'light', name: 'Light' },
+    { key: 'background', name: 'Background' },
+]
+
 const theme = useTheme();
-const themePrefix = computed(() => theme.name.value === 'dark' ? 'dk' : 'lt');
+const mode = computed(() => theme.current.value.dark ? 'dark' : 'light');
+const palette = computed(() => themeFamilies.base[mode.value]);
 </script>
 
 <style scoped></style>
