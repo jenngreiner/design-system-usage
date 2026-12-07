@@ -1,6 +1,6 @@
 <template>
-    <h1>Color Guide</h1>
-    <div class="d-flex ga-1">
+    <h2 class="text-h4 mb-4">Color Guide</h2>
+    <div class="d-flex flex-wrap ga-2">
         <ColorCard v-for="c in colors" :key="c.key" :color="c.key" :name="c.name"
             :token="`themeFamilies.${family}.${mode}.${c.key}`" :value="palette[c.key]"
             :themeVar="`--v-theme-${c.key}`"></ColorCard>

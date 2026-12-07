@@ -1,6 +1,6 @@
 <template>
-    <h1>Cards</h1>
-    <div class="d-flex ga-1">
+    <h2 class="text-h4 mb-4">Cards</h2>
+    <div class="d-flex flex-wrap ga-2">
         <DsProjectCard title="Project" description="description text" max-width="45%"
             image="https://cdn.vuetifyjs.com/images/cards/docks.jpg"></DsProjectCard>
         <DsProjectCard orientation="horizontal" title="Project" description="description text"

@@ -1,5 +1,35 @@
-# Vue 3 + TypeScript + Vite
+# Design System Usage Guide
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A one-page guide to [vuetify-design-system](https://github.com/jenngreiner/vuetify-design-system):
+alerts, buttons, the color guide (with each color's token, value, CSS variable and WCAG contrast
+rating) and project cards, all in the current theme. Change the theme and light/dark mode from
+the app bar.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Setup
+
+You need Node.js 20.19+ or 22.12+ and npm. The design system is installed from a folder next to
+this one (`file:../vuetify-design-system`), so clone both into the same parent folder:
+
+```bash
+git clone https://github.com/jenngreiner/vuetify-design-system.git
+git clone https://github.com/jenngreiner/design-system-usage.git
+```
+
+```bash
+cd vuetify-design-system && npm install && cd ..
+cd design-system-usage && npm install
+```
+
+## Run it
+
+```bash
+npm run dev
+```
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Type-check with `vue-tsc`, then build to `dist/` |
+| `npm run preview` | Serve the `dist/` build locally |
+
+See the design system's README for how `vite.config.ts` and `main.ts` are set up.

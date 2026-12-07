@@ -1,5 +1,5 @@
 <template>
-    <v-card :color="color">
+    <v-card :color="color" class="flex-1-1 text-break" min-width="220">
         <v-card-title>{{ name }}</v-card-title>
         <v-card-text>Token: {{ token }}</v-card-text>
         <v-card-text>Value: {{ value }}</v-card-text>
